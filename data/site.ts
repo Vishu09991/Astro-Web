@@ -1,6 +1,8 @@
 export const site = {
   name: 'Shri Parashar Guruji',
   phone: '+91 78781 49322', whatsapp: '917878149322', email: 'contact@parasharguruji.com', address: '', mapsUrl: '',
+  socialLinks: [] as readonly { label: string; url: string }[],
+  consultationAvailability: null as { en: string; hi: string } | null,
   defaultCity: 'ujjain',
   portrait: '/images/gallery/photo-25.jpg',
 };

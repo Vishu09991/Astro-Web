@@ -1,0 +1,47 @@
+.artwork {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 65px;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+.composition {
+  --artwork-ratio: calc(1158 / 1359);
+  /* Wick tip measured on the artwork so the flame stays attached as it scales. */
+  --wick-x: 49.83%;
+  --wick-y: 86.45%;
+  position: relative;
+  width: min(100%, calc(97cqh * var(--artwork-ratio)));
+  aspect-ratio: var(--artwork-ratio);
+}
+
+.flame {
+  position: absolute;
+  z-index: 1;
+  left: var(--wick-x);
+  top: var(--wick-y);
+  width: 1.48%;
+  height: 2.4%;
+  translate: -50% -100%;
+  transform-origin: center bottom;
+  border-radius: 50% 50% 46% 46% / 76% 76% 24% 24%;
+  background:
+    radial-gradient(ellipse at 50% 72%, #fff9db 0%, #fff1ad 25%, transparent 60%),
+    linear-gradient(#d58239, #ffbc59 58%, #f1a34d 87%, #73465a);
+  filter: drop-shadow(0 0 2px #e9a34688);
+  animation: flicker 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes flicker {
+  0%, 100% { transform: scale(.93, 1) skewX(-3deg); opacity: .96; }
+  24% { transform: scale(1, .93) skewX(2deg); opacity: .91; }
+  51% { transform: scale(.95, 1.06) skewX(4deg); opacity: 1; }
+  76% { transform: scale(1.02, .97) skewX(-2deg); opacity: .94; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flame { animation: none; }
+}

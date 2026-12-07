@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 148">
+  <defs>
+    <radialGradient id="paper" cx="50%" cy="48%" r="56%">
+      <stop stop-color="#fcf6e7"/>
+      <stop offset="1" stop-color="#eee0c8"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="148" fill="url(#paper)"/>
+  <g fill="none" stroke="#c2a576" stroke-width="1" opacity=".24">
+    <path d="M27 74Q65 27 103 74Q65 121 27 74Zm190 0Q255 27 293 74Q255 121 217 74Z"/>
+    <path d="M43 74Q65 48 87 74Q65 100 43 74Zm190 0Q255 48 277 74Q255 100 233 74Z"/>
+    <circle cx="160" cy="74" r="57"/>
+    <circle cx="160" cy="74" r="60" stroke-dasharray="1 5"/>
+  </g>
+  <g transform="translate(160 74) scale(1.11)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(-9 3) rotate(0) scale(0.81)"><rect x="-34" y="-34" width="68" height="68" rx="2" fill="#fcf1d7" stroke="#523b2b"/>
+    <path d="M0-34L34 0L0 34L-34 0ZM-34-34L34 34M34-34L-34 34" fill="none" stroke="#a67837"/>
+    <circle cx="0" cy="0" r="7" fill="#b65f44" stroke="#523b2b"/>
+    <circle cx="-18" cy="-10" r="2" fill="#a67837" stroke="#a67837"/>
+    <circle cx="11" cy="-21" r="2" fill="#a67837" stroke="#a67837"/>
+    <circle cx="21" cy="8" r="3" fill="#a67837" stroke="#a67837"/>
+    <circle cx="-14" cy="19" r="3" fill="#a67837" stroke="#a67837"/></g>
+    <circle cx="15" cy="-9" r="17" fill="#fcf1d7" stroke="#523b2b"/>
+    <circle cx="15" cy="-9" r="12" fill="#efd7a7" stroke="#a67837"/>
+    <path d="M27 3L43 21" fill="none" stroke="#523b2b"/>
+    <path d="M7-9H23M15-17V-1" fill="none" stroke="#b65f44"/>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 148">
+  <defs>
+    <radialGradient id="paper" cx="50%" cy="48%" r="56%">
+      <stop stop-color="#fcf6e7"/>
+      <stop offset="1" stop-color="#eee0c8"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="148" fill="url(#paper)"/>
+  <g fill="none" stroke="#c2a576" stroke-width="1" opacity=".24">
+    <path d="M27 74Q65 27 103 74Q65 121 27 74Zm190 0Q255 27 293 74Q255 121 217 74Z"/>
+    <path d="M43 74Q65 48 87 74Q65 100 43 74Zm190 0Q255 48 277 74Q255 100 233 74Z"/>
+    <circle cx="160" cy="74" r="57"/>
+    <circle cx="160" cy="74" r="60" stroke-dasharray="1 5"/>
+  </g>
+  <g transform="translate(160 74) scale(1.11)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(-14 0) rotate(0) scale(0.86)"><rect x="-27" y="-34" width="54" height="7" rx="2" fill="#a67837" stroke="#523b2b"/>
+    <rect x="-27" y="27" width="54" height="7" rx="2" fill="#a67837" stroke="#523b2b"/>
+    <path d="M-20-27Q-20-10 0 0Q-20 10-20 27H20Q20 10 0 0Q20-10 20-27Z" fill="#fcf1d7" stroke="#523b2b"/>
+    <path d="M-13-16H13Q9-5 0-3Q-9-5-13-16ZM-11 26Q0 10 11 26Z" fill="#b65f44" stroke="#b65f44"/></g>
+    <g transform="translate(28 17) rotate(0) scale(0.55)"><g transform="translate(0 0) rotate(0) scale(1)"><path d="M0-26V-35" fill="none" stroke="#a67837"/></g>
+    <g transform="translate(0 0) rotate(30) scale(1)"><path d="M0-26V-35" fill="none" stroke="#a67837"/></g>
+    <g transform="translate(0 0) rotate(60) scale(1)"><path d="M0-26V-35" fill="none" stroke="#a67837"/></g>
+    <g transform="translate(0 0) rotate(90) scale(1)"><path d="M0-26V-35" fill="none" stroke="#a67837"/></g>
+    <g transform="translate(0 0) rotate(120) scale(1)"><path d="M0-26V-35" fill="none" stroke="#a67837"/></g>
+    <g transform="translate(0 0) rotate(150) scale(1)"><path d="M0-26V-35" fill="none" stroke="#a67837"/></g>
+    <g transform="translate(0 0) rotate(180) scale(1)"><path d="M0-26V-35" fill="none" stroke="#a67837"/></g>
+    <g transform="translate(0 0) rotate(210) scale(1)"><path d="M0-26V-35" fill="none" stroke="#a67837"/></g>
+    <g transform="translate(0 0) rotate(240) scale(1)"><path d="M0-26V-35" fill="none" stroke="#a67837"/></g>
+    <g transform="translate(0 0) rotate(270) scale(1)"><path d="M0-26V-35" fill="none" stroke="#a67837"/></g>
+    <g transform="translate(0 0) rotate(300) scale(1)"><path d="M0-26V-35" fill="none" stroke="#a67837"/></g>
+    <g transform="translate(0 0) rotate(330) scale(1)"><path d="M0-26V-35" fill="none" stroke="#a67837"/></g>
+    <circle cx="0" cy="0" r="21" fill="#e8c987" stroke="#523b2b"/>
+    <circle cx="0" cy="0" r="13" fill="#efd7a7" stroke="#a67837"/></g>
+  </g>
+</svg>

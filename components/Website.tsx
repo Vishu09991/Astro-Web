@@ -12,6 +12,7 @@ import {GuruShloka} from './gallery/GuruShloka';
 import {LivePanchang} from './calendar/LivePanchang';
 import {Calendar} from './calendar/Calendar';
 import {Contact} from './contact/Contact';
+import {FloatingWhatsApp} from './contact/FloatingWhatsApp';
 import {Footer} from './layout/Footer';
 import {cities,site} from '@/data/site';
 import type {PanchangLocation} from '@/lib/panchang/live';
@@ -32,5 +33,5 @@ function setLocation(next:PanchangLocation){
    else localStorage.removeItem('guruji-panchang-city');
  } catch {}
 }
-const panchang={location,setLocation};function book(item:Service){setService(item.id);setTimeout(()=>{document.getElementById('contact')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});document.getElementById('selected-service')?.focus({preventScroll:true});},0);}return <MotionConfig reducedMotion="user"><Intro><a className="skip-link" href="#main">{tr("Skip to content")}</a><Header/><main id="main" tabIndex={-1}><Hero/><About language={language} onLanguage={setLanguage}/><LivePanchang {...panchang}/><Services language={language} onLanguage={setLanguage} onBook={book}/><GuruShloka/><Gallery/><Calendar {...panchang}/><Contact selectedService={service} onSelectedService={setService} configured={contactConfigured}/></main><Footer/></Intro></MotionConfig>;}
+const panchang={location,setLocation};function book(item:Service){setService(item.id);setTimeout(()=>{document.getElementById('contact')?.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});document.getElementById('selected-service')?.focus({preventScroll:true});},0);}return <MotionConfig reducedMotion="user"><Intro><a className="skip-link" href="#main">{tr("Skip to content")}</a><Header/><main id="main" tabIndex={-1}><Hero/><About language={language} onLanguage={setLanguage}/><Services language={language} onLanguage={setLanguage} onBook={book}/><GuruShloka/><Gallery/><LivePanchang {...panchang}/><Calendar {...panchang}/><Contact selectedService={service} onSelectedService={setService} configured={contactConfigured}/></main><Footer/><FloatingWhatsApp/></Intro></MotionConfig>;}
 

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 148">
+  <defs>
+    <radialGradient id="paper" cx="50%" cy="48%" r="56%">
+      <stop stop-color="#fcf5e6"/>
+      <stop offset="1" stop-color="#ece3d2"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="148" fill="url(#paper)"/>
+  <g fill="none" stroke="#b6a17a" stroke-width="1" opacity=".24">
+    <path d="M27 74Q65 27 103 74Q65 121 27 74Zm190 0Q255 27 293 74Q255 121 217 74Z"/>
+    <path d="M43 74Q65 48 87 74Q65 100 43 74Zm190 0Q255 48 277 74Q255 100 233 74Z"/>
+    <circle cx="160" cy="74" r="57"/>
+    <circle cx="160" cy="74" r="60" stroke-dasharray="1 5"/>
+  </g>
+  <g transform="translate(160 74) scale(1.11)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-36 34V-9H-13V-29H9V1H35V34Z" fill="#fcf1d7" stroke="#523b2b"/>
+    <path d="M-29-1H-20M-29 8H-20M-29 17H-20M-5-20H2M-5-11H2M-5-2H2M-5 7H2M18 9H27M18 17H27M18 25H27" fill="none" stroke="#a67837"/>
+    <path d="M-44 35H44M-17 34V26H-7V34" fill="none" stroke="#523b2b"/>
+  </g>
+</svg>

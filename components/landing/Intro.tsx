@@ -8,7 +8,7 @@ import styles from './Intro.module.css';
 const shlokas = [
   'ॐ गं गणपतये नमः॥',
   'ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम्।\nउर्वारुकमिव बन्धनान्मृत्योर्मुक्षीय मामृतात्॥',
-  'ॐ नमो भगवते वासुदेवाय नमः',
+  'ॐ नमो भगवते वासुदेवाय।',
 ];
 
 // Keep the overlay and gate in the first server render and in the hydration render.
@@ -34,7 +34,7 @@ export function Intro({ children }: { children: ReactNode }) {
         <div ref={overlay} className={`intro ${styles.sequence}`}>
           <Yantra className="intro-yantra" />
           <div className={styles.shlokas}>
-            {shlokas.map((shloka) => <p lang="hi" key={shloka}>{shloka}</p>)}
+            {shlokas.map((shloka) => <p lang="sa" key={shloka}>{shloka}</p>)}
           </div>
           <button type="button" className="text-button" onClick={() => {
             setVisible(false);

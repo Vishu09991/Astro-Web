@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 148">
+  <defs>
+    <radialGradient id="paper" cx="50%" cy="48%" r="56%">
+      <stop stop-color="#fff2db"/>
+      <stop offset="1" stop-color="#ebdbc1"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="148" fill="url(#paper)"/>
+  <g fill="none" stroke="#c39b64" stroke-width="1" opacity=".24">
+    <path d="M27 74Q65 27 103 74Q65 121 27 74Zm190 0Q255 27 293 74Q255 121 217 74Z"/>
+    <path d="M43 74Q65 48 87 74Q65 100 43 74Zm190 0Q255 48 277 74Q255 100 233 74Z"/>
+    <circle cx="160" cy="74" r="57"/>
+    <circle cx="160" cy="74" r="60" stroke-dasharray="1 5"/>
+  </g>
+  <g transform="translate(160 74) scale(1.11)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(0 -5) rotate(0) scale(1.01)"><path d="M-16-19Q-31-35-35-14Q-38 1-20 7L-12 3M16-19Q31-35 35-14Q38 1 20 7L12 3" fill="#b65f44" stroke="#523b2b"/>
+    <path d="M-17-18Q-11-30 0-29Q12-29 18-18L19-6Q16 4 7 7L7 18Q7 26-6 28Q-16 27-14 20Q-6 24-4 17V7Q-16 1-17-8Z" fill="#efd7a7" stroke="#523b2b"/>
+    <path d="M-15-11H-10M10-11H15M0-24V-14" fill="none" stroke="#934734"/>
+    <g transform="translate(0 -28) rotate(0) scale(0.43)"><path d="M-34 12L-39-14L-20-6L0-30L20-6L39-14L34 12Z" fill="#a67837" stroke="#523b2b"/>
+    <rect x="-34" y="12" width="68" height="8" rx="2" fill="#e8c987" stroke="#523b2b"/>
+    <path d="M0-13L8-1L0 8L-8-1Z" fill="#b65f44" stroke="#523b2b"/>
+    <circle cx="-21" cy="4" r="4" fill="#fcf1d7" stroke="#523b2b"/>
+    <circle cx="21" cy="4" r="4" fill="#fcf1d7" stroke="#523b2b"/></g></g>
+    <g transform="translate(25 30) rotate(0) scale(0.36)"><path d="M-31-4Q-29-14-18-13Q-15-23-6-18Q3-24 12-17Q22-21 27-10L34-4Z" fill="#fcf1d7" stroke="#523b2b"/>
+    <path d="M-35-3H35Q26 25 0 25T-35-3Z" fill="#a67837" stroke="#523b2b"/>
+    <path d="M-19 13Q0 19 19 13" fill="none" stroke="#fcf1d7"/>
+    <path d="M7-10L11-12M-5-9L-1-12M-17-8L-13-11" fill="none" stroke="#a67837"/></g>
+    <g transform="translate(-24 28) rotate(0) scale(0.3)"><g transform="translate(0 -15) rotate(0) scale(0.7)"><path d="M0 23C-17 23-25 11-18-3C-18 4-10 3-8-5C-6-13-8-18-2-27C0-16 12-14 13-3C17-4 18-10 19-11C25 4 24 22 0 23Z" fill="#b65f44" stroke="#523b2b"/>
+    <path d="M1 20C-13 17-10 9-6 4C-3 0 0-5-1-9C12-1 13 13 1 20Z" fill="#e8c987" stroke="#934734"/></g>
+    <path d="M-35 1H35Q22 23 0 23T-35 1Z" fill="#a67837" stroke="#523b2b"/>
+    <path d="M-24 8Q0 16 24 8" fill="none" stroke="#fcf1d7"/>
+    <path d="M-12 24H12" fill="none" stroke="#523b2b"/></g>
+  </g>
+</svg>

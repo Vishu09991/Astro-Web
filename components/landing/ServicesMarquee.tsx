@@ -51,7 +51,7 @@ export function ServicesMarquee({ items = services }: { items?: readonly Service
               {items.map(({ id, name }) => (
                 <li key={id} className={styles.item}>
                   <span className={styles.hindi} lang="hi">{name.hi}</span>
-                  <span className={styles.english} lang="en">{name.en}</span>
+                  {!hi && <span className={styles.english} lang="en">{name.en}</span>}
                   <span className={styles.diamond} aria-hidden="true" />
                 </li>
               ))}

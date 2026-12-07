@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 148">
+  <defs>
+    <radialGradient id="paper" cx="50%" cy="48%" r="56%">
+      <stop stop-color="#fff2db"/>
+      <stop offset="1" stop-color="#ebdbc1"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="148" fill="url(#paper)"/>
+  <g fill="none" stroke="#c39b64" stroke-width="1" opacity=".24">
+    <path d="M27 74Q65 27 103 74Q65 121 27 74Zm190 0Q255 27 293 74Q255 121 217 74Z"/>
+    <path d="M43 74Q65 48 87 74Q65 100 43 74Zm190 0Q255 48 277 74Q255 100 233 74Z"/>
+    <circle cx="160" cy="74" r="57"/>
+    <circle cx="160" cy="74" r="60" stroke-dasharray="1 5"/>
+  </g>
+  <g transform="translate(160 74) scale(1.11)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(0 -7) rotate(0) scale(0.96)"><g transform="translate(0 0) rotate(-31) scale(1)"><ellipse cx="-23" cy="1" rx="19" ry="21" fill="#a67837" stroke="#523b2b"/>
+    <rect x="-15" y="-4" width="56" height="8" rx="2" fill="#e8c987" stroke="#523b2b"/>
+    <circle cx="32" cy="-1" r="10" fill="#fcf1d7" stroke="#523b2b"/>
+    <path d="M-26-2H40M-26 2H40M-5-6V7M3-6V7M11-6V7M19-6V7" fill="none" stroke="#523b2b"/>
+    <path d="M-29-14Q-38-3-29 10" fill="none" stroke="#fcf1d7"/></g></g>
+    <g transform="translate(19 23) rotate(0) scale(0.53)"><path d="M0-18C-11-25-27-25-39-21V22Q-15 18 0 27Q17 18 39 22V-21Q13-26 0-18Z" fill="#fcf1d7" stroke="#523b2b"/>
+    <path d="M0-17V26M-29-12Q-18-12-9-8M-29-4Q-18-4-9 0M-29 4Q-18 4-9 8M9-8Q20-12 29-12M9 0Q20-4 29-4M9 8Q20 4 29 4" fill="none" stroke="#a67837"/>
+    <path d="M-39 25Q-14 23 0 30Q17 23 39 25" fill="none" stroke="#b65f44"/></g>
+  </g>
+</svg>

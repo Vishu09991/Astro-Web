@@ -38,7 +38,7 @@ export function Header() {
   const closeMenu = () => flushSync(() => setOpen(false));
   const links = (mobile = false) => sectionLinks.map(([name, id]) => (
     <a key={id} href={'#' + id} aria-current={active === id ? 'location' : undefined} onClick={mobile ? closeMenu : undefined}>
-      {name === 'Live Panchang' && language === 'hi' ? 'दैनिक पंचांग' : t(name)}
+      {t(name)}
     </a>
   ));
 

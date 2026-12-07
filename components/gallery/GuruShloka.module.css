@@ -12,9 +12,33 @@
 }
 .background, .overlay { position: absolute; inset: 0; pointer-events: none; }
 .background { z-index: -2; }
-.track { display: flex; height: 100%; width: 100%; animation: procession 22.5s infinite, soft-fade 4.5s infinite; }
-.panel { position: relative; flex: 0 0 var(--panel-width); height: 100%; }
+.track { composes: track from './CarouselTrack.module.css'; animation: procession 22.5s infinite, soft-fade 4.5s infinite; }
+.panel { composes: panel from './CarouselTrack.module.css'; }
 .panel img { object-fit: cover; }
+.section[data-plain] { width: 100%; margin: 0; padding: 0; background: transparent; }
+.section[data-plain] .background { z-index: 0; pointer-events: auto; }
+.section[data-plain] .pause { z-index: 1; }
+/* Step to each new photo as the 4.5-second motion cycle resets. */
+.track[data-variable-length] {
+  animation: advance var(--carousel-duration) steps(var(--carousel-length), end) infinite,
+    slide-panel 4.5s ease infinite, soft-fade 4.5s infinite;
+  animation-composition: replace, add, replace;
+}
+.preview, .video { position: absolute; inset: 0; width: 100%; height: 100%; }
+.preview { padding: 0; border: 0; border-radius: 0; background: transparent; cursor: zoom-in; }
+.preview:focus-visible { outline: 2px solid #faf8f3; outline-offset: -3px; }
+.video { object-fit: cover; }
+.section[data-plain] .background:has(:focus-visible) .track { animation-play-state: paused !important; }
+
+@keyframes advance {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-1 * var(--carousel-length) * var(--panel-width))); }
+}
+
+@keyframes slide-panel {
+  0%, 80% { transform: translateX(0); }
+  100% { transform: translateX(calc(-1 * var(--panel-width))); }
+}
 .overlay {
   z-index: -1;
   background: linear-gradient(180deg, #20170e0d 25%, #20170e26 50%, #20170e99 80%, #20170eb3 100%);
@@ -45,6 +69,6 @@
   .verse p { font-size: clamp(18px, 4.6vw, 22px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .track { animation: none; }
+  .track, .track[data-variable-length] { animation: none; }
   .pause { display: none; }
 }

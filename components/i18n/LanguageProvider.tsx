@@ -7,6 +7,12 @@ export function LanguageProvider({children}:{children:ReactNode}){
  const [language,setValue]=useState<Language>('en');
  useEffect(()=>{let saved:string|null=null;try{saved=localStorage.getItem('guruji-language');}catch{}const timer=setTimeout(()=>{if(saved==='hi')setValue('hi');},0);return()=>clearTimeout(timer);},[]);
  useEffect(()=>{document.documentElement.lang=language;},[language]);
+ useEffect(() => {
+   if (language !== 'hi' || window.location.pathname !== '/') return;
+   const title = document.title;
+   document.title = 'श्री पराशर गुरुजी | वैदिक ज्योतिष, वास्तु शास्त्र और पूजाएँ';
+   return () => { document.title = title; };
+ }, [language]);
  function setLanguage(value:Language){setValue(value);try{localStorage.setItem('guruji-language',value);}catch{}}
  const t=(text:string)=>language==='hi'?(hindi[text]??text):text;
  return <Context.Provider value={{language,setLanguage,t}}>{children}</Context.Provider>;

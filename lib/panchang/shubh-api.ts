@@ -66,6 +66,7 @@ export async function shubhRequest(endpoint: ShubhEndpoint, location: PanchangLo
         blockedUntil = Math.max(blockedUntil, Date.now() + delay * 1000);
         throw new ShubhError('rate_limited', delay);
       }
+      if (response.status === 401) throw new ShubhError('not_configured');
       if (!response.ok) throw new ShubhError('unavailable');
       const data: unknown = await response.json();
       if (!data || typeof data !== 'object') throw new ShubhError('unavailable');

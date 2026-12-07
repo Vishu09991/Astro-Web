@@ -1,0 +1,52 @@
+.button {
+  position: fixed;
+  inset-inline-end: calc(clamp(14px, 2.5vw, 28px) + env(safe-area-inset-right));
+  inset-block-end: calc(clamp(14px, 2.5vw, 28px) + env(safe-area-inset-bottom));
+  z-index: 25;
+  display: grid;
+  width: clamp(48px, 7vw, 56px);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid color-mix(in srgb, var(--gold) 58%, var(--line));
+  border-radius: 50%;
+  background: var(--bg);
+  color: var(--brown);
+  box-shadow: 0 2px 8px #4635271c;
+  transition: background-color .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.button:is(:hover, :focus-visible) {
+  border-color: var(--gold);
+  background: var(--beige);
+}
+
+.button:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+
+.label {
+  position: absolute;
+  inset-inline-end: 100%;
+  margin-inline-end: 10px;
+  padding: 5px 10px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--brown);
+  font-size: 13px;
+  white-space: nowrap;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease, visibility .18s ease;
+}
+
+.button:focus-visible .label { visibility: visible; opacity: 1; }
+
+@media (hover: hover) {
+  .button:hover { transform: translateY(-2px); }
+  .button:hover .label { visibility: visible; opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button, .label { transition: none; }
+  .button:hover { transform: none; }
+}

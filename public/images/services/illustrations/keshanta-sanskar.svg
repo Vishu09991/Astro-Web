@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 148">
+  <defs>
+    <radialGradient id="paper" cx="50%" cy="48%" r="56%">
+      <stop stop-color="#fff3de"/>
+      <stop offset="1" stop-color="#e9dbca"/>
+    </radialGradient>
+  </defs>
+  <rect width="320" height="148" fill="url(#paper)"/>
+  <g fill="none" stroke="#bb9e7b" stroke-width="1" opacity=".24">
+    <path d="M27 74Q65 27 103 74Q65 121 27 74Zm190 0Q255 27 293 74Q255 121 217 74Z"/>
+    <path d="M43 74Q65 48 87 74Q65 100 43 74Zm190 0Q255 48 277 74Q255 100 233 74Z"/>
+    <circle cx="160" cy="74" r="57"/>
+    <circle cx="160" cy="74" r="60" stroke-dasharray="1 5"/>
+  </g>
+  <g transform="translate(160 74) scale(1.11)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(-15 0) rotate(0) scale(0.95)"><path d="M-20 37Q-20 23-9 19V11Q-24 7-24-9Q-23-30-5-33Q12-35 19-18L25-7L19-4V4Q16 10 9 11V20Q23 23 24 37Z" fill="#efd7a7" stroke="#523b2b"/>
+    <path d="M-24-14Q-23-38-2-32Q10-38 15-25Q5-20-2-25Q-13-14-24-14Z" fill="#523b2b" stroke="#523b2b"/>
+    <path d="M-7 2Q-2 6 3 2" fill="none" stroke="#934734"/>
+    <circle cx="11" cy="-10" r="1.5" fill="#523b2b" stroke="#523b2b"/>
+    <path d="M-10 19Q0 26 9 20" fill="none" stroke="#b65f44"/></g>
+    <g transform="translate(22 18) rotate(16) scale(0.64)"><path d="M-26 19L10-23Q17-28 22-22L-13 21Z" fill="#e8c987" stroke="#523b2b"/>
+    <path d="M-13 21L20 19Q27 23 22 28L-19 28Q-27 28-26 19Z" fill="#b65f44" stroke="#523b2b"/>
+    <circle cx="17" cy="23" r="2.8" fill="#e8c987" stroke="#523b2b"/></g>
+    <g transform="translate(25 -23) rotate(0) scale(0.54)"><path d="M0-9Q1-1 9 0Q1 1 0 9Q-1 1-9 0Q-1-1 0-9Z" fill="#a67837" stroke="#a67837"/></g>
+  </g>
+</svg>

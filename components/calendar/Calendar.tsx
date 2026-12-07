@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, Info, MapPin, RotateCw } from 'lucide-react';
 import { useLanguage } from '@/components/i18n/LanguageProvider';
 import { Modal } from '@/components/ui/Modal';
+import { panchangName } from '@/data/translations/panchang';
 import { cities } from '@/data/site';
 import { dateInZone, monthDates } from '@/lib/panchang/types';
 import type { PanchangSelection } from '@/lib/panchang/live';
@@ -35,6 +36,7 @@ export function Calendar({ location, setLocation }: PanchangSelection) {
   const { language, t } = useLanguage();
   const hi = language === 'hi';
   const locale = hi ? 'hi-IN' : 'en-IN';
+  const name = (term: Parameters<typeof panchangName>[1], value: string) => panchangName(language, term, value);
   const [today, setToday] = useState('');
   const [selection, setSelection] = useState<{ year: number; month: number } | null>(null);
   const [selected, setSelected] = useState<string | null>(null);
@@ -72,6 +74,7 @@ export function Calendar({ location, setLocation }: PanchangSelection) {
 
   const months = Array.from({ length: 12 }, (_, index) => new Date(2000, index).toLocaleString(locale, { month: 'long' }));
   const dateFormat = new Intl.DateTimeFormat(locale, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const displayDate = (date: string) => hi ? dateFormat.format(new Date(date + 'T12:00:00Z')) : date;
   const days = new Map(month?.days.map(day => [day.date, day]));
   const dates = today ? monthDates(view.year, view.month) : [];
   const first = dates.length ? new Date(dates[0] + 'T12:00:00Z').getUTCDay() : 0;
@@ -81,7 +84,8 @@ export function Calendar({ location, setLocation }: PanchangSelection) {
   const festivalDateFormat = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: 'UTC' });
   const ekadashiOn = (date: string) => month?.ekadashi?.filter(item => item.smartaDate === date || item.vaishnavaDate === date) ?? [];
   const formatTime = (value: string, zone = data?.tz ?? timezone) => new Intl.DateTimeFormat(locale, {
-    timeZone: zone, month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true,
+    timeZone: zone, month: 'short', day: 'numeric', hour: hi ? '2-digit' : 'numeric', minute: '2-digit',
+    ...(hi ? { hourCycle: 'h23' } : { hour12: true }),
   }).format(new Date(value));
 
   function move(delta: number) {
@@ -100,7 +104,7 @@ export function Calendar({ location, setLocation }: PanchangSelection) {
     <section id="calendar" className="section calendar-section">
       <div className="shell">
         <span className="eyebrow">{hi ? 'मासिक पंचांग' : 'Monthly Panchang'}</span>
-        <div className="section-heading"><h2>{hi ? 'वैदिक कैलेंडर' : 'Vedic Calendar'}</h2></div>
+        <div className="section-heading"><h2>{hi ? 'वैदिक पंचांग' : 'Vedic Calendar'}</h2></div>
         <div className="calendar-settings">
           <label><span><MapPin size={14} /> {t('Location')}</span><select value={location.id} onChange={event => {
             const city = cities.find(entry => entry.id === event.target.value);
@@ -130,11 +134,12 @@ export function Calendar({ location, setLocation }: PanchangSelection) {
               {Array.from({ length: first }, (_, index) => <div className="calendar-blank" key={index} />)}
               {dates.map(date => {
                 const day = days.get(date);
-                const labels = [...new Set([...(day?.markers ?? []), ...festivalsOn(date).map(item => item.name), ...ekadashiOn(date).map(item => item.name)])];
-                return <button key={date} type="button" className={'calendar-day' + (date === today ? ' today' : '')} aria-current={date === today ? 'date' : undefined} aria-label={date + ', ' + (day?.tithiName ?? t('Panchang unavailable'))} onClick={() => setSelected(date)}>
+                const labels = [...new Set([...(day?.markers ?? []), ...festivalsOn(date).map(item => item.name), ...ekadashiOn(date).map(item => item.name)].map(label => name('festival', label)))];
+                const tithi = day?.tithiName && name('tithi', day.tithiName);
+                return <button key={date} type="button" className={'calendar-day' + (date === today ? ' today' : '')} aria-current={date === today ? 'date' : undefined} aria-label={displayDate(date) + ', ' + (tithi ?? t('Panchang unavailable'))} onClick={() => setSelected(date)}>
                   <span className="day-number">{Number(date.slice(-2))}</span>
                   <span className="day-vaar">{t(weekdays[new Date(date + 'T12:00:00Z').getUTCDay()])}</span>
-                  {day?.tithiName && <strong>{day.tithiName}</strong>}{day?.paksha && <span>{day.paksha}</span>}{day?.nakshatra && <strong>{day.nakshatra}</strong>}
+                  {tithi && <strong>{tithi}</strong>}{day?.paksha && <span>{name('paksha', day.paksha)}</span>}{day?.nakshatra && <strong>{name('nakshatra', day.nakshatra)}</strong>}
                   {labels.map(label => <span key={label} className="festival-tag">{label}</span>)}
                 </button>;
               })}
@@ -161,7 +166,7 @@ export function Calendar({ location, setLocation }: PanchangSelection) {
                     <span className={styles.day}>{parts.find(part => part.type === 'day')?.value}</span>
                     <span className={styles.month}>{parts.find(part => part.type === 'month')?.value}</span>
                   </time>
-                  <strong className={styles.name}>{item.name}</strong>
+                  <strong className={styles.name}>{name('festival', item.name)}</strong>
                 </button>
               </li>;
             })}
@@ -170,7 +175,7 @@ export function Calendar({ location, setLocation }: PanchangSelection) {
           </p>}
         </section>
       </div>
-      {selected && <Modal title={(hi ? 'दैनिक पंचांग ' : 'Daily Panchang ') + selected} onClose={() => setSelected(null)}>
+      {selected && <Modal title={(hi ? 'दैनिक पंचांग ' : 'Daily Panchang ') + displayDate(selected)} onClose={() => setSelected(null)}>
         <div className="modal-content">
           <span className="eyebrow">{t(location.name)}</span>
           <h2>{dateFormat.format(new Date(selected + 'T12:00:00Z'))}</h2>
@@ -181,18 +186,18 @@ export function Calendar({ location, setLocation }: PanchangSelection) {
             })}</div>
             {(['tithi', 'nakshatra', 'yoga', 'karana'] as const).map((field, index) => {
               const item = data[field];
-              return item && <div className="detail-block" key={field}><h3>{(hi ? ['तिथि', 'नक्षत्र', 'योग', 'करण'] : ['Tithi', 'Nakshatra', 'Yoga', 'Karana'])[index]}</h3><p>{item.name}{item.paksha && ' · ' + item.paksha}{item.endsAt && ' · ' + t('ends') + formatTime(item.endsAt)}</p></div>;
+              return item && <div className="detail-block" key={field}><h3>{(hi ? ['तिथि', 'नक्षत्र', 'योग', 'करण'] : ['Tithi', 'Nakshatra', 'Yoga', 'Karana'])[index]}</h3><p>{name(field, item.name)}{item.paksha && ' · ' + name('paksha', item.paksha)}{item.endsAt && ' · ' + t('ends') + formatTime(item.endsAt)}</p></div>;
             })}
-            {!!detail?.data?.periods?.length && <div className="detail-block"><h3>{hi ? 'मुहूर्त' : 'Day periods'}</h3>{detail.data.periods.map(period => <p key={period.name + period.start}>{period.name} · {formatTime(period.start)} → {formatTime(period.end)}</p>)}</div>}
+            {!!detail?.data?.periods?.length && <div className="detail-block"><h3>{hi ? 'मुहूर्त और काल' : 'Day periods'}</h3>{detail.data.periods.map(period => <p key={period.name + period.start}>{name('period', period.name)} · {formatTime(period.start)} → {formatTime(period.end)}</p>)}</div>}
           </> : <div className="empty-state"><p role="status">{t(detail?.error ? 'Panchang data unavailable' : 'Loading Panchang…')}</p>{detail?.error && <button className="icon-button" aria-label={t('Retry calendar')} onClick={() => setDetailRevision(value => value + 1)}><RotateCw size={16} /></button>}</div>}
           {(festivalsOn(selected).length > 0 || ekadashiOn(selected).length > 0 || !!days.get(selected)?.markers.length) && <div className="detail-block"><h3>{t('Festivals & Vrats')}</h3>
-            {days.get(selected)?.markers.map(marker => <p key={marker}>{marker}</p>)}
-            {festivalsOn(selected).map(item => <p key={item.name}>{item.name}</p>)}
+            {days.get(selected)?.markers.map(marker => <p key={marker}>{name('festival', marker)}</p>)}
+            {festivalsOn(selected).map(item => <p key={item.name}>{name('festival', item.name)}</p>)}
             {ekadashiOn(selected).map(item => <div key={item.name + item.smartaDate}>
-              <strong>{item.name}</strong>
-              {item.paksha && <p>{item.paksha}{item.mahadwadashi ? ' · Mahadwadashi' : ''}</p>}
-              {item.smartaDate && <p>Smarta · {item.smartaDate}</p>}
-              {item.vaishnavaDate && <p>Vaishnava · {item.vaishnavaDate}</p>}
+              <strong>{name('festival', item.name)}</strong>
+              {item.paksha && <p>{name('paksha', item.paksha)}{item.mahadwadashi ? ' · ' + name('festival', 'Mahadwadashi') : ''}</p>}
+              {item.smartaDate && <p>{hi ? 'स्मार्त' : 'Smarta'} · {displayDate(item.smartaDate)}</p>}
+              {item.vaishnavaDate && <p>{hi ? 'वैष्णव' : 'Vaishnava'} · {displayDate(item.vaishnavaDate)}</p>}
               {item.parana && <p>{hi ? 'पारण' : 'Parana'} · {formatTime(item.parana.start)} → {formatTime(item.parana.end)}</p>}
             </div>)}
           </div>}
