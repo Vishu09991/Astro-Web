@@ -131,6 +131,9 @@
 }
 
 @media (max-width: 550px) {
+  .form { position: relative; }
+  .form :global(.honeypot) { inset: 0 auto auto 0; clip-path: inset(50%); }
   .fields { grid-template-columns: minmax(0, 1fr); }
   .actions button { width: 100%; justify-content: space-between; }
+  .fields :is(input, select, textarea), .actions button { scroll-margin-block-end: 70px; }
 }

@@ -119,6 +119,7 @@ p { line-height: 1.7; }
 .calendar-day > strong { font-size: 12px; }
 .calendar-day .day-number { font-family: var(--editorial-serif); font-size: 23px; }
 .calendar-settings label > span, .calendar-legend, .calendar-notice { font-size: 12px; }
+.weekday-short, .calendar-festival-marker, .calendar-legend .calendar-mobile-legend { display: none; }
 
 .contact { gap: clamp(30px, 6vw, 86px); }
 .contact > div > p, .form-intro { font-size: 14px; }
@@ -139,19 +140,76 @@ p { line-height: 1.7; }
   .hero-verse small { font-size: 7.75px; }
 }
 @media (max-width: 600px) {
-  .hero { grid-template-columns: minmax(0, 1fr); }
+  .nav { gap: 8px; }
+  .nav .brand { flex: 0 1 auto; min-width: 0; }
+  .nav .brand svg { flex: none; }
+  .nav .brand > span { min-width: 0; }
+  .nav .language-toggle button { min-height: 36px; }
+  .menu-button.icon-button { width: 44px; height: 44px; flex: none; margin-left: 0; }
+  .mobile-nav { max-height: calc(100dvh - 73px); overflow-y: auto; }
+  .mobile-nav a { min-height: 44px; }
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .hero h1 { font-size: clamp(33px, 9.4vw, 48px); text-wrap: balance; }
+  .hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-actions .button { min-width: 0; padding-inline: 10px; font-size: 11px; line-height: 1.35; white-space: normal; justify-content: space-between; }
+  .hero-actions svg { flex: none; }
   .hero-visual { width: min(96%, 400px); }
   .hero-verse small { font-size: 9px; }
   .scroll-note { font-size: 10.25px; }
   .section-heading { gap: 12px; margin-bottom: 22px; }
   .live-toolbar, .live-bottom { padding: 16px; }
+  .live-date-controls { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px max-content; gap: 6px; }
+  .live-date-controls .icon-button, .live-status .icon-button { width: 44px; height: 44px; }
+  .live-date-controls input { width: 100%; min-width: 0; min-height: 44px; padding-inline: 6px; font-size: 14px; }
+  .live-date-controls .text-button { min-height: 44px; padding-inline: 4px; }
+  .city-search input { min-height: 44px; font-size: 16px; }
+  .city-results button { min-height: 44px; font-size: 12px; }
   .live-element, .live-element.prominent { padding: 12px; }
   .live-element h3 { font-size: 20px; }
+  .live-sky { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .live-sky > div, .required-period { gap: 8px; }
+  .required-period > * { min-width: 0; overflow-wrap: anywhere; }
+  .required-period strong { flex-shrink: 1; }
   .category-tabs > .category-card > button { flex-direction: row; }
   .category-tabs > .category-card > button > span { font-size: 18px; }
   .service-grid { column-gap: 14px; }
   .service-card { padding-right: 19px; }
   .service-card > svg { right: 1px; top: 15px; }
+  .service-card > span:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
+  .catalogue-bar { gap: 8px; }
+  .catalogue-bar > span { white-space: normal; }
+  .catalogue-bar .search { width: min(60%, 180px); min-height: 44px; min-width: 0; }
+  .catalogue-bar .search input { min-width: 0; font-size: 16px; }
+  .calendar-settings label { min-width: 0; width: 100%; }
+  .calendar-settings select { min-height: 44px; font-size: 16px; }
+  .calendar-controls { display: grid; grid-template-columns: max-content minmax(0, 1fr) minmax(52px, .6fr) 44px 44px; gap: 4px; }
+  .calendar-controls .text-button { min-height: 44px; margin: 0; padding-inline: 3px; font-size: 12px; }
+  .calendar-controls select { min-width: 0; max-width: none; min-height: 44px; padding-inline: 5px; font-size: 12px; }
+  .calendar-controls .icon-button, .calendar-notice .icon-button { width: 44px; height: 44px; flex: none; }
+  .calendar-scroll { overflow: visible; }
+  .calendar-grid { min-width: 0; }
+  .weekday { padding: 8px 0; }
+  .weekday-full { display: none; }
+  .weekday-short { display: inline; text-decoration: none; }
+  .calendar-day, .calendar-blank { min-height: 44px; padding: 4px 0; }
+  .calendar-day { position: relative; justify-content: center; align-items: center; }
+  .calendar-day .day-number { font-size: 17px; }
+  .calendar-day > :not(.day-number, .calendar-festival-marker) { display: none; }
+  .calendar-festival-marker, .calendar-legend .calendar-mobile-legend i {
+    display: block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .calendar-festival-marker { position: absolute; bottom: 5px; }
+  .calendar-day:has(.calendar-festival-marker) { padding-bottom: 9px; }
+  .calendar-legend .calendar-desktop-legend { display: none; }
+  .calendar-legend .calendar-mobile-legend { display: flex; gap: 6px; align-items: center; }
   .contact-form :is(input, textarea, select) { font-size: 16px; }
+}
+
+@media (max-width: 350px) {
+  .live-date-controls { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+  .live-date-controls .text-button { grid-column: 1 / -1; justify-self: start; }
 }

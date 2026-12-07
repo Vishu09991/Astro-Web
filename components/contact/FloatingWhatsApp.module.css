@@ -41,6 +41,14 @@
 
 .button:focus-visible .label { visibility: visible; opacity: 1; }
 
+@media (max-width: 600px) {
+  .button {
+    inset-inline-end: calc(10px + env(safe-area-inset-right));
+    inset-block-end: calc(12px + env(safe-area-inset-bottom));
+    width: 46px;
+  }
+}
+
 @media (hover: hover) {
   .button:hover { transform: translateY(-2px); }
   .button:hover .label { visibility: visible; opacity: 1; }

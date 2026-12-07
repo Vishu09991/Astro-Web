@@ -79,6 +79,7 @@ export function Calendar({ location, setLocation }: PanchangSelection) {
   const dates = today ? monthDates(view.year, view.month) : [];
   const first = dates.length ? new Date(dates[0] + 'T12:00:00Z').getUTCDay() : 0;
   const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+  const shortHindiWeekdays = ['रवि', 'सोम', 'मंगल', 'बुध', 'गुरु', 'शुक्र', 'शनि'];
   const festivalsOn = (date: string) => month?.festivals?.filter(item => item.date === date) ?? [];
   const festivals = month?.festivals && [...month.festivals].sort((first, second) => first.date.localeCompare(second.date));
   const festivalDateFormat = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: 'UTC' });
@@ -130,22 +131,29 @@ export function Calendar({ location, setLocation }: PanchangSelection) {
           <div className="calendar-notice" role="status"><Info size={16} /><span>{status}</span>{result?.error && <button className="icon-button" aria-label={t('Retry calendar')} onClick={retry}><RotateCw size={16} /></button>}</div>
           <div className="calendar-scroll">
             <div className="calendar-grid" aria-busy={loading}>
-              {weekdays.map(name => <div className="weekday" key={name}>{hi ? t(name) : name.slice(0, 3)}</div>)}
+              {weekdays.map((name, index) => <div className="weekday" key={name}>
+                {hi ? <><span className="weekday-full">{t(name)}</span><abbr className="weekday-short" title={t(name)}>{shortHindiWeekdays[index]}</abbr></> : name.slice(0, 3)}
+              </div>)}
               {Array.from({ length: first }, (_, index) => <div className="calendar-blank" key={index} />)}
               {dates.map(date => {
                 const day = days.get(date);
                 const labels = [...new Set([...(day?.markers ?? []), ...festivalsOn(date).map(item => item.name), ...ekadashiOn(date).map(item => item.name)].map(label => name('festival', label)))];
                 const tithi = day?.tithiName && name('tithi', day.tithiName);
-                return <button key={date} type="button" className={'calendar-day' + (date === today ? ' today' : '')} aria-current={date === today ? 'date' : undefined} aria-label={displayDate(date) + ', ' + (tithi ?? t('Panchang unavailable'))} onClick={() => setSelected(date)}>
+                return <button key={date} type="button" className={'calendar-day' + (date === today ? ' today' : '')} aria-current={date === today ? 'date' : undefined} aria-label={[displayDate(date), tithi ?? t('Panchang unavailable'), ...labels].join(', ')} onClick={() => setSelected(date)}>
                   <span className="day-number">{Number(date.slice(-2))}</span>
                   <span className="day-vaar">{t(weekdays[new Date(date + 'T12:00:00Z').getUTCDay()])}</span>
                   {tithi && <strong>{tithi}</strong>}{day?.paksha && <span>{name('paksha', day.paksha)}</span>}{day?.nakshatra && <strong>{name('nakshatra', day.nakshatra)}</strong>}
                   {labels.map(label => <span key={label} className="festival-tag">{label}</span>)}
+                  {labels.length > 0 && <i className="calendar-festival-marker" aria-hidden="true" />}
                 </button>;
               })}
             </div>
           </div>
-          <div className="calendar-legend"><span><i /> {t('Today')}</span><span>{t('Swipe to explore the full calendar on small screens')}</span></div>
+          <div className="calendar-legend">
+            <span><i /> {t('Today')}</span>
+            <span className="calendar-desktop-legend">{t('Swipe to explore the full calendar on small screens')}</span>
+            <span className="calendar-mobile-legend"><i /> {t('Festivals & Vrats')}</span>
+          </div>
         </div>
         <section className={styles.panel} aria-labelledby="festivals-heading">
           <header className={styles.header}>

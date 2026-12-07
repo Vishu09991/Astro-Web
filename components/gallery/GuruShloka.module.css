@@ -64,9 +64,10 @@
 }
 @media (max-width: 1000px) { .section { --panel-width: 50%; } }
 @media (max-width: 600px) {
-  .section { --panel-width: 100%; min-height: 420px; padding-inline: 16px; }
+  .section { --panel-width: 100%; min-height: clamp(336px, 105vw, 420px); padding-inline: 16px; }
   .verse > span { font-size: 24px; }
   .verse p { font-size: clamp(18px, 4.6vw, 22px); }
+  .pause { right: calc(70px + env(safe-area-inset-right)); }
 }
 @media (prefers-reduced-motion: reduce) {
   .track, .track[data-variable-length] { animation: none; }
