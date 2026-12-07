@@ -1,20 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 148">
-  <defs>
-    <radialGradient id="paper" cx="50%" cy="48%" r="56%">
-      <stop stop-color="#fcf6e7"/>
-      <stop offset="1" stop-color="#eee0c8"/>
-    </radialGradient>
-  </defs>
-  <rect width="320" height="148" fill="url(#paper)"/>
-  <g fill="none" stroke="#c2a576" stroke-width="1" opacity=".24">
-    <path d="M27 74Q65 27 103 74Q65 121 27 74Zm190 0Q255 27 293 74Q255 121 217 74Z"/>
-    <path d="M43 74Q65 48 87 74Q65 100 43 74Zm190 0Q255 48 277 74Q255 100 233 74Z"/>
-    <circle cx="160" cy="74" r="57"/>
-    <circle cx="160" cy="74" r="60" stroke-dasharray="1 5"/>
-  </g>
-  <g transform="translate(160 74) scale(1.11)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="-34" y="-32" width="68" height="64" rx="2" fill="#fcf1d7" stroke="#523b2b"/>
-    <path d="M-34-10H34M-34 11H34M-12-32V32M12-32V32" fill="none" stroke="#a67837"/>
-    <path d="M-27-24L-22-27V-16M-26-16H-18 M-5-25Q0-29 4-25Q6-22-5-16H5 M19-26Q28-29 27-23Q27-21 22-21Q29-22 27-17Q25-14 19-17 M-22-6L-29 2H-18M-21-7V6 M5-6H-4V-1Q3-4 5 1Q5 8-5 5 M27-6Q18-9 18 1Q18 7 25 5Q30 3 26-1Q22-4 18 0 M-28 15H-18L-25 27 M0 20C-9 19-5 14 0 14C5 14 9 19 0 20C-9 22-7 27 0 27C7 27 9 22 0 20Z M18 26Q27 29 27 19Q27 14 22 14Q16 15 18 20Q21 23 27 20" fill="none" stroke="#934734"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-51 -51 102 102">
+  <g stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-34" y="-32" width="68" height="64" rx="2" fill="#faf1df" stroke="#5c4329"/>
+    <path d="M-34-10H34M-34 11H34M-12-32V32M12-32V32" fill="none" stroke="#986c35"/>
+    <path d="M-27-24L-22-27V-16M-26-16H-18 M-5-25Q0-29 4-25Q6-22-5-16H5 M19-26Q28-29 27-23Q27-21 22-21Q29-22 27-17Q25-14 19-17 M-22-6L-29 2H-18M-21-7V6 M5-6H-4V-1Q3-4 5 1Q5 8-5 5 M27-6Q18-9 18 1Q18 7 25 5Q30 3 26-1Q22-4 18 0 M-28 15H-18L-25 27 M0 20C-9 19-5 14 0 14C5 14 9 19 0 20C-9 22-7 27 0 27C7 27 9 22 0 20Z M18 26Q27 29 27 19Q27 14 22 14Q16 15 18 20Q21 23 27 20" fill="none" stroke="#8e5d33"/>
   </g>
 </svg>

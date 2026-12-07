@@ -18,7 +18,8 @@
 
 .role {
   color: var(--muted);
-  font-size: clamp(14px, 1.4vw, 17px);
+  font-size: clamp(17.5px, 1.75vw, 21.25px);
+  font-weight: 500;
   text-wrap: balance;
 }
 

@@ -1,0 +1,33 @@
+.category {
+  width: 25px;
+  height: auto;
+  flex: none;
+}
+
+:global(.service-card) .card {
+  display: grid;
+  place-items: center;
+  background: transparent;
+}
+
+.card img {
+  width: 78%;
+  height: auto;
+}
+
+.detail {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.detail img {
+  width: clamp(68px, 12vw, 100px);
+  height: auto;
+}
+
+@media (max-width: 600px) {
+  .category { width: 22px; }
+}

@@ -1,18 +1,18 @@
 .sequence {
-  --shloka-time: 750ms;
+  --shloka-time: 1000ms;
   --crossfade: 100ms;
   /* CSS starts from the server-rendered HTML, independently of hydration. */
-  animation: reveal 2750ms linear both;
+  animation: reveal 3500ms linear both;
 }
 
 .sequence + .homepage {
   visibility: hidden;
-  animation: show-home 2250ms step-end forwards;
+  animation: show-home 3000ms step-end forwards;
 }
 
 :global(html):has(.sequence) {
   scrollbar-gutter: stable;
-  animation: unlock-page 2750ms step-end both;
+  animation: unlock-page 3500ms step-end both;
 }
 
 .shlokas {
@@ -48,13 +48,13 @@
 }
 
 @keyframes first-shloka {
-  0%, 88.235294% { opacity: 1; }
+  0%, 90.909091% { opacity: 1; }
   to { opacity: 0; }
 }
 
 @keyframes shloka {
   from { opacity: 0; transform: translateY(8px); }
-  11.764706%, 88.235294% { opacity: 1; transform: translateY(0); }
+  9.090909%, 90.909091% { opacity: 1; transform: translateY(0); }
   to { opacity: 0; transform: translateY(-4px); }
 }
 
@@ -73,7 +73,7 @@
 }
 
 @keyframes reveal {
-  0%, 81.8181818182% { opacity: 1; visibility: visible; animation-timing-function: ease-in-out; }
+  0%, 85.7142857143% { opacity: 1; visibility: visible; animation-timing-function: ease-in-out; }
   100% { opacity: 0; visibility: hidden; }
 }
 

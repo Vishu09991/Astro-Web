@@ -1,20 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 148">
-  <defs>
-    <radialGradient id="paper" cx="50%" cy="48%" r="56%">
-      <stop stop-color="#fcf5e6"/>
-      <stop offset="1" stop-color="#ece3d2"/>
-    </radialGradient>
-  </defs>
-  <rect width="320" height="148" fill="url(#paper)"/>
-  <g fill="none" stroke="#b6a17a" stroke-width="1" opacity=".24">
-    <path d="M27 74Q65 27 103 74Q65 121 27 74Zm190 0Q255 27 293 74Q255 121 217 74Z"/>
-    <path d="M43 74Q65 48 87 74Q65 100 43 74Zm190 0Q255 48 277 74Q255 100 233 74Z"/>
-    <circle cx="160" cy="74" r="57"/>
-    <circle cx="160" cy="74" r="60" stroke-dasharray="1 5"/>
-  </g>
-  <g transform="translate(160 74) scale(1.11)" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round">
-    <rect x="-30" y="-30" width="61" height="32" rx="2" fill="#fcf1d7" stroke="#523b2b"/>
-    <path d="M-1 2V14M-15 14H13M-41 18H41V24H-41ZM-34 24V35M34 24V35" fill="none" stroke="#523b2b"/>
-    <path d="M-22-13H-12V-5H-22ZM-4-20H6V-5H-4ZM14-24H24V-5H14Z" fill="#a67837" stroke="#a67837"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-51 -51 102 102">
+  <g stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="-30" y="-30" width="61" height="32" rx="2" fill="#faf1df" stroke="#5c4329"/>
+    <path d="M-1 2V14M-15 14H13M-41 18H41V24H-41ZM-34 24V35M34 24V35" fill="none" stroke="#5c4329"/>
+    <path d="M-22-13H-12V-5H-22ZM-4-20H6V-5H-4ZM14-24H24V-5H14Z" fill="#986c35" stroke="#986c35"/>
   </g>
 </svg>

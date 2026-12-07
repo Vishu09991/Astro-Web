@@ -9,12 +9,34 @@
 
 .composition {
   --artwork-ratio: calc(1158 / 1359);
-  /* Wick tip measured on the artwork so the flame stays attached as it scales. */
-  --wick-x: 49.83%;
-  --wick-y: 86.45%;
+  --diya-scale: .78;
+  --diya-floor: 97.3%;
+  --diya-clip-top: 84.62%;
+  --diya-clip-left: 37.82%;
+  --diya-clip-right: 38.08%;
+  /* Wick tip measured on the source image before scaling the diya. */
+  --wick-x: 50.04%;
+  --wick-y: calc(var(--diya-floor) + (86% - var(--diya-floor)) * var(--diya-scale));
   position: relative;
   width: min(100%, calc(97cqh * var(--artwork-ratio)));
   aspect-ratio: var(--artwork-ratio);
+}
+
+.idol {
+  clip-path: polygon(
+    0 0, 100% 0, 100% 100%,
+    calc(100% - var(--diya-clip-right)) 100%,
+    calc(100% - var(--diya-clip-right)) var(--diya-clip-top),
+    var(--diya-clip-left) var(--diya-clip-top),
+    var(--diya-clip-left) 100%, 0 100%
+  );
+}
+
+.diya {
+  clip-path: inset(var(--diya-clip-top) var(--diya-clip-right) 0 var(--diya-clip-left));
+  transform: scale(var(--diya-scale));
+  transform-origin: var(--wick-x) var(--diya-floor);
+  pointer-events: none;
 }
 
 .flame {
@@ -22,24 +44,21 @@
   z-index: 1;
   left: var(--wick-x);
   top: var(--wick-y);
-  width: 1.48%;
-  height: 2.4%;
+  width: 2.68%;
+  height: 4.9%;
   translate: -50% -100%;
   transform-origin: center bottom;
-  border-radius: 50% 50% 46% 46% / 76% 76% 24% 24%;
-  background:
-    radial-gradient(ellipse at 50% 72%, #fff9db 0%, #fff1ad 25%, transparent 60%),
-    linear-gradient(#d58239, #ffbc59 58%, #f1a34d 87%, #73465a);
-  filter: drop-shadow(0 0 2px #e9a34688);
-  animation: flicker 2.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 2px #ec9c4a8c) drop-shadow(0 1px 4px #f0ad5438);
+  animation: flicker 3.2s ease-in-out infinite;
   pointer-events: none;
 }
 
 @keyframes flicker {
-  0%, 100% { transform: scale(.93, 1) skewX(-3deg); opacity: .96; }
-  24% { transform: scale(1, .93) skewX(2deg); opacity: .91; }
-  51% { transform: scale(.95, 1.06) skewX(4deg); opacity: 1; }
-  76% { transform: scale(1.02, .97) skewX(-2deg); opacity: .94; }
+  0%, 100% { transform: rotate(-.8deg) scale(.98, 1); opacity: .98; }
+  18% { transform: rotate(1.2deg) scale(.96, 1.04); opacity: 1; }
+  37% { transform: rotate(.2deg) scale(1.02, .97); opacity: .95; }
+  63% { transform: rotate(-1.8deg) scale(.99, 1.025); opacity: .99; }
+  83% { transform: rotate(.8deg) scale(1, .985); opacity: .96; }
 }
 
 @media (prefers-reduced-motion: reduce) {

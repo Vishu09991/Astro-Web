@@ -2,8 +2,8 @@
 
 import { useLanguage } from '@/components/i18n/LanguageProvider';
 import { Yantra } from '@/components/ui/Yantra';
-import { site } from '@/data/site';
 import { sectionLinks } from './sectionLinks';
+import { SocialLinks } from './SocialLinks';
 import styles from './Footer.module.css';
 
 export function Footer() {
@@ -26,9 +26,7 @@ export function Footer() {
       </div>
       <div className={`shell ${styles.bottom}`}>
         <span>© {new Date().getFullYear()} {t('Shri Parashar Guruji. All rights reserved.')}</span>
-        {site.socialLinks.length > 0 && <nav className={styles.attribution} aria-label={hi ? 'सोशल मीडिया' : 'Social media'}>
-          {site.socialLinks.map(link => <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">{link.label}</a>)}
-        </nav>}
+        <SocialLinks />
         <div className={styles.attribution}>
           <span>{hi ? 'पंचांग' : 'Panchang'} · <a href="https://shubh.live" target="_blank" rel="noreferrer">ShubhAI</a></span>
           <span>{hi ? 'शहरों की खोज' : 'City search'} · <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a>

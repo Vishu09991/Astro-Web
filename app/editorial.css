@@ -13,6 +13,7 @@
   --editorial-sans: "Segoe UI", "Noto Serif Devanagari", sans-serif;
   --devanagari: "Noto Serif Devanagari", "Nirmala UI", serif;
   --section-space: clamp(52px, 6vw, 88px);
+  --section-label-color: color-mix(in srgb, var(--gold) 65%, var(--brown));
 }
 
 html[lang="hi"] {
@@ -29,13 +30,23 @@ h2 { font-size: clamp(29px, 3.2vw, 42px); line-height: 1.23; }
 h3 { font-size: clamp(20px, 2vw, 25px); line-height: 1.35; }
 html[lang=hi] :is(h1,h2) { line-height: 1.4; }
 p { line-height: 1.7; }
-.eyebrow { font-size: 10px; letter-spacing: .09em; }
-html[lang="hi"] .eyebrow { letter-spacing: normal; }
+.eyebrow {
+  color: var(--section-label-color);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: .07em;
+}
+.modal-top > .eyebrow { font-size: 10px; }
+:is(.eyebrow, .scroll-note, .hero-verse small):lang(hi) {
+  letter-spacing: normal;
+  line-height: 1.55;
+}
 .section { padding-block: var(--section-space); }
 .shell { width: min(1160px, calc(100% - clamp(32px, 9vw, 112px))); }
 .section-top { margin-bottom: 13px; }
 .section-heading { align-items: start; gap: 24px; margin: 12px 0 32px; }
-.section-heading > p { max-width: 38ch; font-size: 14px; }
+.section-heading > p { max-width: 38ch; font-size: 17.5px; font-weight: 500; }
 
 .brand > span { font-family: var(--editorial-serif); }
 .brand small { font-family: var(--editorial-sans); letter-spacing: .12em; }
@@ -51,7 +62,14 @@ html[lang="hi"] .eyebrow { letter-spacing: normal; }
 .hero-note p { font-size: 12px; letter-spacing: normal; }
 .hero-visual { max-width: 560px; }
 .hero-verse > span { font-family: var(--devanagari); }
-.hero-verse small { letter-spacing: .1em; }
+.hero-verse small { font-size: 9px; font-weight: 500; letter-spacing: .07em; }
+.scroll-note {
+  color: var(--section-label-color);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: .07em;
+}
+.scroll-note svg { flex: none; }
 
 .live-panel { box-shadow: none; }
 .live-location { gap: 16px; margin-bottom: 16px; }
@@ -116,10 +134,16 @@ html[lang="hi"] .eyebrow { letter-spacing: normal; }
   .live-element:nth-child(odd) { border-inline-start: 0; }
   .live-bottom { gap: 24px; }
 }
+@media (max-width: 800px) {
+  .section-heading > p { font-size: 15.5px; }
+  .hero-verse small { font-size: 7.75px; }
+}
 @media (max-width: 600px) {
   .hero { grid-template-columns: minmax(0, 1fr); }
   .hero h1 { font-size: clamp(33px, 9.4vw, 48px); text-wrap: balance; }
   .hero-visual { width: min(96%, 400px); }
+  .hero-verse small { font-size: 9px; }
+  .scroll-note { font-size: 10.25px; }
   .section-heading { gap: 12px; margin-bottom: 22px; }
   .live-toolbar, .live-bottom { padding: 16px; }
   .live-element, .live-element.prominent { padding: 12px; }

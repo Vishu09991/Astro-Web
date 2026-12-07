@@ -42,25 +42,14 @@
   padding-block: 9px;
 }
 
-.channels a:hover,
-.social a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.channels a:hover { text-decoration: underline; text-underline-offset: .2em; }
 .channels svg,
-.social svg,
 .privacy svg { flex: none; color: var(--gold); }
 .channels span { display: block; min-width: 0; overflow-wrap: anywhere; }
 .channels strong, .availability strong { font-weight: 600; color: var(--brown); }
 .channels span span, .availability span { color: var(--muted); }
 .visit a { display: inline-flex; align-items: center; gap: 5px; }
 
-.social {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  padding: 0;
-  margin: 16px 0 0;
-  list-style: none;
-}
-.social a { display: inline-flex; align-items: center; gap: 5px; }
 .availability { margin-block-start: 16px; }
 .availability span { display: block; }
 

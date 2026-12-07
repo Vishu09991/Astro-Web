@@ -3,6 +3,7 @@
 import { useRef, useState, type FormEvent } from 'react';
 import { ArrowUpRight, LockKeyhole, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react';
 import { useLanguage } from '@/components/i18n/LanguageProvider';
+import { SocialIcon, socialPlatformNames } from '@/components/layout/SocialLinks';
 import { services, serviceGroups } from '@/data/services';
 import { site } from '@/data/site';
 import { contactReceipt, contactSchema, whatsappUrl, type ContactEnquiry } from '@/lib/contact';
@@ -169,6 +170,19 @@ export function Contact({ selectedService, onSelectedService, configured }: Cont
                 <span><strong>{t('Email')}</strong><span>{site.email}</span></span>
               </a>
             </li>}
+            {site.socialLinks.map(({ platform, url }) => {
+              const name = socialPlatformNames[platform];
+              return (
+                <li key={platform}>
+                  <a href={url} target="_blank" rel="noopener noreferrer"
+                    aria-label={copy(`${name} (opens in a new tab)`, `${name} (नए टैब में खुलेगा)`)}>
+                    <SocialIcon platform={platform} size={17} />
+                    <strong>{name}</strong>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </li>
+              );
+            })}
             {(site.address || directions) && <li className={styles.visit}>
               <MapPin size={17} aria-hidden="true" />
               <span>
@@ -180,11 +194,6 @@ export function Contact({ selectedService, onSelectedService, configured }: Cont
               </span>
             </li>}
           </ul>
-          {site.socialLinks.length > 0 && <ul className={styles.social} aria-label={copy('Social media', 'सोशल मीडिया')}>
-            {site.socialLinks.map(link => <li key={link.url}><a href={link.url} target="_blank" rel="noopener noreferrer">
-              {link.label} <ArrowUpRight size={14} aria-hidden="true" />
-            </a></li>)}
-          </ul>}
           {site.consultationAvailability && <p className={styles.availability}>
             <strong>{copy('Consultation availability', 'परामर्श का समय')}</strong>
             <span>{site.consultationAvailability[language]}</span>
