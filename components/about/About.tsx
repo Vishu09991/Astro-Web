@@ -1,7 +1,8 @@
 'use client';
 import {useLanguage} from '@/components/i18n/LanguageProvider';
 import Image from 'next/image';
-import {ArrowUpRight,Flower2} from 'lucide-react';
+import {ArrowDown,ArrowUp,ArrowUpRight,Flower2} from 'lucide-react';
+import {useRef,useState} from 'react';
 import {about} from '@/data/translations/about';
 import {site} from '@/data/site';
 import {Language} from '@/data/services';
@@ -11,7 +12,19 @@ export function About({language, onLanguage}: {language: Language; onLanguage: (
   const {t} = useLanguage();
   const biography = about[language];
   const [introduction, education, ...services] = biography.paragraphs;
-  const sections = [[introduction], [education], services];
+  const [educationPreview, educationRemainder] = education.split(/ (?=His spiritual journey|वेदमूर्ति)/, 2);
+  const [expanded, setExpanded] = useState(false);
+  const journey = useRef<HTMLElement>(null);
+  const ToggleArrow = expanded ? ArrowUp : ArrowDown;
+
+  function toggleBiography() {
+    setExpanded(!expanded);
+    const section = journey.current;
+    if (expanded && section && section.getBoundingClientRect().top < 0) {
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      section.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'instant' : 'smooth' });
+    }
+  }
 
   return (
     <section id="about" className={`section ${styles.about}`} lang={language} aria-labelledby="about-title">
@@ -33,16 +46,37 @@ export function About({language, onLanguage}: {language: Language; onLanguage: (
           </div>
           <figcaption lang="sa">श्रीगुरवे नमः</figcaption>
         </figure>
-        <div className={styles.biography}>
-          {sections.map((paragraphs, index) => (
-            <section className={styles.subsection} key={biography.headings[index]}>
-              <h3>{biography.headings[index]}</h3>
-              {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-            </section>
-          ))}
-          <blockquote className={styles.quote}>“{biography.quote}”</blockquote>
-          <p className={styles.motto}>{biography.motto}</p>
-          <a className="text-link" href="#contact">{biography.link} <ArrowUpRight size={18}/></a>
+        <div className={styles.biography} data-expanded={expanded}>
+          <section className={styles.subsection}>
+            <h3>{biography.headings[0]}</h3>
+            <p>{introduction}</p>
+          </section>
+          <section className={`${styles.subsection} ${styles.journey}`} ref={journey}>
+            <h3>{biography.headings[1]}</h3>
+            <p>
+              <span className={styles.preview}>{educationPreview}</span>
+              {educationRemainder && <span className={styles.reveal} id="about-education-remainder">
+                <span className={styles.revealContent}>{' '}{educationRemainder}</span>
+              </span>}
+            </p>
+          </section>
+          <div className={`${styles.reveal} ${styles.remaining}`} id="about-biography-remainder">
+            <div className={styles.revealContent}>
+              <section className={styles.subsection}>
+                <h3>{biography.headings[2]}</h3>
+                {services.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+              </section>
+              <blockquote className={styles.quote}>“{biography.quote}”</blockquote>
+              <p className={styles.motto}>{biography.motto}</p>
+              <a className="text-link" href="#contact">{biography.link} <ArrowUpRight size={18}/></a>
+            </div>
+          </div>
+          <button type="button" className={styles.toggle} onClick={toggleBiography}
+            aria-expanded={expanded}
+            aria-controls={educationRemainder ? 'about-education-remainder about-biography-remainder' : 'about-biography-remainder'}>
+            {language === 'hi' ? (expanded ? 'कम दिखाएँ' : 'और पढ़ें') : (expanded ? 'Read Less' : 'Read More')}
+            <ToggleArrow size={16} aria-hidden="true"/>
+          </button>
         </div>
       </div>
     </section>

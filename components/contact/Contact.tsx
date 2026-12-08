@@ -143,68 +143,7 @@ export function Contact({ selectedService, onSelectedService, configured }: Cont
       </header>
 
       <div className={styles.columns}>
-        <div className={styles.intro}>
-          <h3>{copy('Get in Touch', 'संपर्क करें')}</h3>
-          <p>{copy(
-            'Speak with Guruji about Jyotish, Vastu Shastra, or a ceremony you would like to arrange.',
-            'ज्योतिष, वास्तु शास्त्र या किसी पूजा अथवा संस्कार के आयोजन के लिए गुरुजी से संपर्क करें।',
-          )}</p>
-
-          <ul className={styles.channels}>
-            {site.phone && <li>
-              <a href={`tel:${site.phone.replace(/\s/g, '')}`}>
-                <Phone size={17} aria-hidden="true" />
-                <span><strong>{copy('Phone', 'फ़ोन')}</strong><span dir="ltr">{site.phone}</span></span>
-              </a>
-            </li>}
-            {whatsapp && <li>
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer">
-                <MessageCircle size={17} aria-hidden="true" />
-                <strong>{copy('Consult on WhatsApp', 'WhatsApp पर परामर्श लें')}</strong>
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-            </li>}
-            {site.email && <li>
-              <a href={`mailto:${site.email}`}>
-                <Mail size={17} aria-hidden="true" />
-                <span><strong>{t('Email')}</strong><span>{site.email}</span></span>
-              </a>
-            </li>}
-            {site.socialLinks.map(({ platform, url }) => {
-              const name = socialPlatformNames[platform];
-              return (
-                <li key={platform}>
-                  <a href={url} target="_blank" rel="noopener noreferrer"
-                    aria-label={copy(`${name} (opens in a new tab)`, `${name} (नए टैब में खुलेगा)`)}>
-                    <SocialIcon platform={platform} size={17} />
-                    <strong>{name}</strong>
-                    <ArrowUpRight size={14} aria-hidden="true" />
-                  </a>
-                </li>
-              );
-            })}
-            {(site.address || directions) && <li className={styles.visit}>
-              <MapPin size={17} aria-hidden="true" />
-              <span>
-                <strong>{copy('Office location', 'कार्यालय का पता')}</strong>
-                {site.address && <span>{site.address}</span>}
-                {directions && <a href={directions} target="_blank" rel="noopener noreferrer">
-                  {copy('Get directions', 'मार्ग देखें')} <ArrowUpRight size={14} aria-hidden="true" />
-                </a>}
-              </span>
-            </li>}
-          </ul>
-          {site.consultationAvailability && <p className={styles.availability}>
-            <strong>{copy('Consultation availability', 'परामर्श का समय')}</strong>
-            <span>{site.consultationAvailability[language]}</span>
-          </p>}
-          <p className={styles.privacy}>
-            <LockKeyhole size={15} aria-hidden="true" />
-            <span>{copy('We use your details to respond to your enquiry.', 'आपकी जानकारी का उपयोग आपके अनुरोध का उत्तर देने के लिए किया जाता है।')}</span>
-          </p>
-        </div>
-
-        <form className={styles.form} aria-labelledby="consultation-heading" aria-busy={pending} noValidate onSubmit={submit}
+        <form id="consultation-form" className={styles.form} aria-labelledby="consultation-heading" aria-busy={pending} noValidate onSubmit={submit}
           onInput={event => {
             const field = event.target;
             if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) clearField(field.name);
@@ -275,6 +214,67 @@ export function Contact({ selectedService, onSelectedService, configured }: Cont
             {copy('Open WhatsApp draft', 'WhatsApp में संदेश खोलें')} <ArrowUpRight size={16} aria-hidden="true" />
           </a>}
         </form>
+
+        <div className={styles.intro}>
+          <h3>{copy('Get in Touch', 'संपर्क करें')}</h3>
+          <p>{copy(
+            'Speak with Guruji about Jyotish, Vastu Shastra, or a ceremony you would like to arrange.',
+            'ज्योतिष, वास्तु शास्त्र या किसी पूजा अथवा संस्कार के आयोजन के लिए गुरुजी से संपर्क करें।',
+          )}</p>
+
+          <ul className={styles.channels}>
+            {site.phone && <li>
+              <a href={`tel:${site.phone.replace(/\s/g, '')}`}>
+                <Phone size={17} aria-hidden="true" />
+                <span><strong>{copy('Phone', 'फ़ोन')}</strong><span dir="ltr">{site.phone}</span></span>
+              </a>
+            </li>}
+            {whatsapp && <li>
+              <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+                <MessageCircle size={17} aria-hidden="true" />
+                <strong>{copy('Consult on WhatsApp', 'WhatsApp पर परामर्श लें')}</strong>
+                <ArrowUpRight size={14} aria-hidden="true" />
+              </a>
+            </li>}
+            {site.email && <li>
+              <a href={`mailto:${site.email}`}>
+                <Mail size={17} aria-hidden="true" />
+                <span><strong>{t('Email')}</strong><span>{site.email}</span></span>
+              </a>
+            </li>}
+            {site.socialLinks.map(({ platform, url }) => {
+              const name = socialPlatformNames[platform];
+              return (
+                <li key={platform}>
+                  <a href={url} target="_blank" rel="noopener noreferrer"
+                    aria-label={copy(`${name} (opens in a new tab)`, `${name} (नए टैब में खुलेगा)`)}>
+                    <SocialIcon platform={platform} size={17} />
+                    <strong>{name}</strong>
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </a>
+                </li>
+              );
+            })}
+            {(site.address || directions) && <li className={styles.visit}>
+              <MapPin size={17} aria-hidden="true" />
+              <span>
+                <strong>{copy('Office location', 'कार्यालय का पता')}</strong>
+                {site.address && <span>{site.address}</span>}
+                {directions && <a href={directions} target="_blank" rel="noopener noreferrer">
+                  {copy('Get directions', 'मार्ग देखें')} <ArrowUpRight size={14} aria-hidden="true" />
+                </a>}
+              </span>
+            </li>}
+          </ul>
+          {site.consultationAvailability && <p className={styles.availability}>
+            <strong>{copy('Consultation availability', 'परामर्श का समय')}</strong>
+            <span>{site.consultationAvailability[language]}</span>
+          </p>}
+          <p className={styles.privacy}>
+            <LockKeyhole size={15} aria-hidden="true" />
+            <span>{copy('We use your details to respond to your enquiry.', 'आपकी जानकारी का उपयोग आपके अनुरोध का उत्तर देने के लिए किया जाता है।')}</span>
+          </p>
+        </div>
       </div>
     </section>
   );

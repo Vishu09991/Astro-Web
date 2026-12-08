@@ -16,11 +16,13 @@
 .columns {
   display: grid;
   grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  grid-template-areas: "intro form";
+  reading-flow: grid-rows;
   align-items: start;
   gap: clamp(26px, 5vw, 72px);
 }
 
-.intro { padding-block: 12px; }
+.intro { grid-area: intro; padding-block: 12px; }
 .intro h3 { margin-block-end: 10px; }
 .intro > p { max-width: 40ch; }
 
@@ -64,6 +66,7 @@
 .privacy svg { align-self: start; margin-block-start: 2px; }
 
 .form {
+  grid-area: form;
   min-width: 0;
   padding: clamp(18px, 3vw, 32px);
   border: 1px solid var(--line);
@@ -126,8 +129,18 @@
 .draft { margin-block-start: 8px; }
 
 @media (max-width: 840px) {
-  .columns { grid-template-columns: minmax(0, 1fr); }
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "intro" "form";
+  }
   .intro { padding: 0; }
+}
+
+@media (max-width: 600px) {
+  .columns {
+    grid-template-areas: "form" "intro";
+    row-gap: 36px;
+  }
 }
 
 @media (max-width: 550px) {

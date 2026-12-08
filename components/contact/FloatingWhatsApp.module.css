@@ -42,6 +42,8 @@
 .button:focus-visible .label { visibility: visible; opacity: 1; }
 
 @media (max-width: 600px) {
+  .button[data-form-visible] { display: none; }
+
   .button {
     inset-inline-end: calc(10px + env(safe-area-inset-right));
     inset-block-end: calc(12px + env(safe-area-inset-bottom));
